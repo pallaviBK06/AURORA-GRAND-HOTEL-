@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aurora Grand Hotel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f5;
+}
+
+header {
+    background: #1a1a2e;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a i {
+    margin-right: 6px;
+}
+
+.hero {
+    background-image: url("https://images.unsplash.com/photo-1571896349842-33c89424de2d");
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 50px;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+section {
+    padding: 40px;
+    text-align: center;
+}
+
+.rooms, .food {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px gray;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    height: 200px;
+    object-fit: cover;
+}
+
+button {
+    background: #1a1a2e;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+.form-box {
+    max-width: 400px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px gray;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.social-icons i {
+    font-size: 32px;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.fa-whatsapp {
+    background: linear-gradient(45deg, #25D366, #128C7E);
+}
+
+.fa-instagram {
+    background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+}
+
+.fa-facebook {
+    background: linear-gradient(45deg, #1877F2, #0a3d91);
+}
+
+.social-icons i:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+footer {
+    background: #1a1a2e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Big Message Modal */
+#messageModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+}
+
+#messageContent {
+    background: white;
+    max-width: 600px;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+}
+
+#messageContent h3 {
+    text-align: center;
+    color: #1a1a2e;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Aurora Grand Hotel ✨</h2>
+<nav>
+<a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+<a href="#rooms"><i class="fa-solid fa-bed"></i> Rooms</a>
+<a href="#food"><i class="fa-solid fa-utensils"></i> Food</a>
+<a href="#book"><i class="fa-solid fa-calendar-check"></i> Booking</a>
+<a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to Aurora Grand Hotel</h1>
+</div>
+
+<section id="rooms">
+<h2>Our Rooms</h2>
+<div class="rooms">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39">
+<h3>Deluxe Room</h3>
+<p>₹3000 / Night</p>
+<button onclick="roomDetails('Deluxe Room')">View Details</button>
+<button onclick="selectRoom('Deluxe Room')">Select</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427">
+<h3>Luxury Room</h3>
+<p>₹5000 / Night</p>
+<button onclick="roomDetails('Luxury Room')">View Details</button>
+<button onclick="selectRoom('Luxury Room')">Select</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+<h3>Suite Room</h3>
+<p>₹8000 / Night</p>
+<button onclick="roomDetails('Suite Room')">View Details</button>
+<button onclick="selectRoom('Suite Room')">Select</button>
+</div>
+
+</div>
+</section>
+
+<section id="food">
+<h2>Our Dishes 🍽️</h2>
+<div class="food">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1628294896516-344152572ee8">
+<h3>Butter Chicken</h3>
+<p>₹280</p>
+<button onclick="foodDetails('Butter Chicken')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+<h3>Italian Pasta</h3>
+<p>₹220</p>
+<button onclick="foodDetails('Italian Pasta')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e">
+<h3>Cheese Pizza</h3>
+<p>₹320</p>
+<button onclick="foodDetails('Cheese Pizza')">Order</button>
+</div>
+
+</div>
+</section>
+
+<section id="book">
+<h2>Book Your Stay</h2>
+<div class="form-box">
+<input type="text" id="name" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email Address">
+<label>Check-in Date</label>
+<input type="date" id="checkin">
+<label>Check-out Date</label>
+<input type="date" id="checkout">
+<button onclick="book()">Proceed with Reservation</button>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Aurora Grand Hotel</h2>
+
+<div class="social-icons">
+<i class="fab fa-whatsapp" onclick="whatsapp()"></i>
+<i class="fab fa-instagram" onclick="instagram()"></i>
+<i class="fab fa-facebook" onclick="facebook()"></i>
+</div>
+
+<div class="form-box">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Your Message"></textarea>
+<button onclick="sendMessage()">Send Message</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Aurora Grand Hotel | Luxury Redefined 🌟</p>
+</footer>
+
+<!-- Message Modal -->
+<div id="messageModal">
+<div id="messageContent">
+<h3>Aurora Grand Hotel</h3>
+<p id="messageText"></p>
+<button onclick="closeMessage()">Close</button>
+</div>
+</div>
+
+<script>
+let selectedRoom = "";
+
+// Email validation function
+function validateEmail(email) {
+    let pattern = /^[^\s@]+@[^\s@]+\.com$/;
+    return pattern.test(email);
+}
+
+function showMessage(text) {
+    document.getElementById("messageText").innerText = text;
+    document.getElementById("messageModal").style.display = "block";
+}
+
+function closeMessage() {
+    document.getElementById("messageModal").style.display = "none";
+}
+
+function roomDetails(room) {
+showMessage(
+"Our " + room + " offers you a premium luxury experience with:\n\n" +
+"• Elegant interiors\n• Air conditioning\n• High-speed WiFi\n• Smart TV\n• Complimentary breakfast\n• 24/7 room service\n\n" +
+"We ensure maximum comfort and a memorable stay at Aurora Grand Hotel."
+);
+}
+
+function selectRoom(room) {
+selectedRoom = room;
+showMessage(
+"You have successfully selected the " + room + ".\n\n" +
+"Please proceed to the booking section to confirm your stay with Aurora Grand Hotel."
+);
+}
+
+function book() {
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let inDate = checkin.value;
+let outDate = checkout.value;
+
+// Email validation
+if (!validateEmail(email)) {
+    showMessage(
+        "Invalid Email Address ❌\n\n" +
+        "Email must contain '@' and end with '.com'\n\n" +
+        "Example: aurahotel@gmail.com"
+    );
+    return;
+}
+
+showMessage(
+"Dear " + name + ",\n\n" +
+"Your booking request has been received successfully.\n\n" +
+"Check-in Date: " + inDate + "\n" +
+"Check-out Date: " + outDate + "\n\n" +
+"Our team will contact you shortly for confirmation.\n\n" +
+"Thank you for choosing Aurora Grand Hotel."
+);
+}
+
+function foodDetails(item) {
+showMessage(
+"Your order for " + item + " has been placed.\n\n" +
+"Our chefs will prepare it fresh and serve it shortly.\n\n" +
+"Enjoy your dining experience at Aurora Grand Hotel."
+);
+}
+
+function sendMessage() {
+let contactEmail = document.querySelector("#contact input[type='email']").value;
+
+// Email validation
+if (!validateEmail(contactEmail)) {
+    showMessage(
+        "Invalid Email Address ❌\n\n" +
+        "Please enter a valid email with '@' and '.com'\n\n" +
+        "Example: user@example.com"
+    );
+    return;
+}
+
+showMessage(
+"Thank you for contacting Aurora Grand Hotel.\n\n" +
+"Our customer care team has received your message and will respond to you shortly."
+);
+}
+
+function whatsapp() {
+showMessage(
+"Welcome to Aurora Grand Hotel WhatsApp Support.\n\n" +
+"Our team is available 24/7 to assist you with bookings, services and special requests."
+);
+}
+
+function instagram() {
+showMessage(
+"Follow Aurora Grand Hotel on Instagram.\n\n" +
+"Discover our luxury rooms, special offers and dining experiences."
+);
+}
+
+function facebook() {
+showMessage(
+"Visit Aurora Grand Hotel on Facebook.\n\n" +
+"Stay updated with exclusive deals, events and announcements."
+);
+}
+</script>
+
+</body>
+</html>
